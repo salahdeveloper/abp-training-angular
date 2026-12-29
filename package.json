@@ -9,6 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
+    "generate-proxy": "ng g @abp/ng.schematics:proxy-add --module app --api-name default --source Demo1 --target Demo1",
     "symlinks:setup": "cd scripts && pwsh ./setup-symlinks.ps1",
     "symlinks:remove": "cd scripts && pwsh ./remove-symlinks.ps1"
   },

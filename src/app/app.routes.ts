@@ -7,6 +7,14 @@ export const APP_ROUTES: Routes = [
     loadComponent: () => import('./home/home.component').then(c => c.HomeComponent),
   },
   {
+    path: 'products',
+    loadChildren: () => import('./modules/products/products-module').then(c => c.ProductsModule),
+  },
+  {
+    path: 'categories',
+    loadChildren: () => import('./modules/categories/categories-module').then(c => c.CategoriesModule),
+  },
+  {
     path: 'account',
     loadChildren: () => import('@abp/ng.account').then(c => c.createRoutes()),
   },
