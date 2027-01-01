@@ -21,6 +21,7 @@ function configureRoutes() {
         iconClass: 'fas fa-box',
         order: 2,
         layout: eLayoutType.application,
+        requiredPolicy : 'Demo1.Products.List'
       },
       {
         path: 'categories',

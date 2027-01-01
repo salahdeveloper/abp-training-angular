@@ -38,7 +38,7 @@ export class ProductsService {
       method: 'GET',
       headers: { Accept: 'application/json' },
       url: '/api/app/products',
-      params: { filter: input.filter, sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount, extraProperties: input.extraProperties },
+      params: { filter: input.filter, categoryId: input.categoryId, sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount, extraProperties: input.extraProperties },
     },
       { apiName: this.apiName,...config });
   

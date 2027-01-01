@@ -10,6 +10,7 @@ export interface CreateUpdateProductDto extends EntityDto<number> {
 
 export interface GetProductListDto extends ExtensiblePagedAndSortedResultRequestDto {
   filter?: string;
+  categoryId?: number | null;
 }
 
 export interface ProductDto extends FullAuditedEntityDto<number> {

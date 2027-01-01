@@ -1,1 +1,31 @@
-<p>add-product works!</p>
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="form-control-label" for="nameAr">Product Name Arabic</label>
+            <input type="text" class="form-control" id="nameAr" formControlName="nameAr" />
+        </div>
+
+        <div class="form-group col-md-6">
+            <label for="nameEn" class="form-control-label">Product Name English</label>
+            <input type="text" class="form-control" id="nameEn" formControlName="nameEn" />
+        </div>
+        <div class="form-group col-md-6">
+            <label for="descriptionAr" class="form-control-label">Product Description Arabic</label>
+            <textarea id="descriptionAr" class="form-control" formControlName="descriptionAr"></textarea>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="descriptionEn" class="form-control-label">Product Description English</label>
+            <textarea id="descriptionEn" class="form-control" formControlName="descriptionEn"></textarea>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="categoryId" class="form-control-label">Category:</label>
+            <select class="form-control" formControlName="categoryId">
+                @for(category of categories();track $index){
+                <option [value]="category.id">{{category.nameEn}}</option>
+                }
+            </select>
+        </div>
+    </div>
+    <button class="btn btn-primary" type="submit" [disabled]="!productForm.valid">Add Product</button>
+    <button class="btn btn-secondary" (click)="back()">Back</button>
+</form>

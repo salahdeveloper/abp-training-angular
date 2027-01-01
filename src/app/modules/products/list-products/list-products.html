@@ -1,4 +1,32 @@
-@if(products().length){
+<div class="card pt-3">
+    <form class="card-body" [formGroup]="searchForm">
+        <div class="row">
+            <div class="form-group col-md-6">
+                <label for="filter">Name or Description</label>
+                <input type="text" id="filter" class="form-control" formControlName="filter">
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-md-6">
+                <label for="categoryId" class="form-control-label">Category:</label>
+                <select class="form-control" formControlName="categoryId">
+                    <option value="null">All</option>
+                    @for(category of categories(); track category.id){
+                    <option [value]="category.id">{{category.nameAr}}</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="row pt-3">
+            <div class="text-right">
+                <button class="btn btn-primary" (click)="searchProducts()">Search</button>
+                <button *ngIf="canCreate" *abpPermission="'Demo1.Products.CreateEdit'" class="btn btn-secondary m-2" (click)="goToAddProduct()">Add Product</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- @if(products().length){
 <table class="table" id="tblGrid">
     <thead>
         <tr>
@@ -23,7 +51,25 @@
 </table>
 }
 @else{
-    <div class="alert alert-info" role="alert">
-        No Products Found
-    </div>
-}
+<div class="alert alert-info" role="alert">
+    No Products Found
+</div>
+} -->
+
+<ngx-datatable class="material" [rows]="(products$ | async)?.items || []" [count]="(products$ | async)?.totalCount || 0"
+    [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="50" [limit]="5">
+
+    <ngx-datatable-column name="Name Arabic" prop="nameAr">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+            {{row.nameAr}}
+        </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Name English" prop="nameEn">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+            {{row.nameEn}}
+        </ng-template>
+    </ngx-datatable-column>
+
+
+</ngx-datatable>
